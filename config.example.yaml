@@ -1,0 +1,15 @@
+# Merge this section into CPA config.yaml. Keep the installed plugin's existing
+# configuration and other plugins. The dynamic library basename is the plugin ID.
+plugins:
+  enabled: true
+  dir: /opt/cliproxyapi/plugins
+  configs:
+    cpa-model-detector:
+      enabled: true
+      priority: 0
+      data_dir: /opt/cliproxyapi/data/model-detector
+      management_url: http://127.0.0.1:8317
+      management_key_env: CPA_MANAGEMENT_KEY
+      # Offline reference bank supplied in the release package.
+      bank_dir: /opt/cliproxyapi/model-detector-reference
+      auto_update: false

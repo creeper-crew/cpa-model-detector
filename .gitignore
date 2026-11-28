@@ -1,0 +1,16 @@
+/dist/
+/data/
+/.tools/
+/.superpowers/
+*.db*
+*.log
+
+# Local configuration, credentials and development artifacts
+.env
+.env.*
+*.pem
+*.key
+*.p12
+/config.yaml
+__pycache__/
+*.pyc
