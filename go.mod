@@ -3,7 +3,7 @@ module cpa-model-detector
 go 1.26
 
 require (
-	github.com/Ikaleio/lm-detector/sdk/go v0.2.1-0.20261103125945-f920cfe2ff0b // indirect
+	github.com/Ikaleio/lm-detector/sdk/go v0.2.1-0.20261127104343-643587185bf9 // indirect
 	github.com/dustin/go-humanize v1.0.1 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/klauspost/compress v1.18.4 // indirect

@@ -1,0 +1,9 @@
+{
+  "source": "https://github.com/Ikaleio/lm-detector",
+  "commit": "643587185bf9c54b0c94ec6b2bed600f764177ec",
+  "built_at": "2026-11-25T04:42:35.713Z",
+  "model_count": 77,
+  "metadata_note": "Ordered SDK model metadata is preserved; unused raw reference statistics are omitted.",
+  "source_bank_sha256": "b3bb14374d25521ebba90b84246d474d215ee6c22dd9d4e8e73353603a4c3c5e",
+  "detector_sha256": "72002fd126b9be41bfab515199c07f416e66a18a9e1b529383864d42f4f8453c"
+}

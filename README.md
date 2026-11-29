@@ -2,7 +2,7 @@
 
 [源码仓库](https://github.com/creeper-crew/cpa-model-detector) · [下载安装包](https://github.com/creeper-crew/cpa-model-detector/releases/latest)
 
-当前共享版本：**0.1.8**。安装包包含 Linux amd64 原生插件、66 个参考身份的离线指纹库、示例配置及源码。
+当前共享版本：**0.1.9**。安装包包含 Linux amd64 原生插件、77 个参考身份的离线指纹库、示例配置及源码。
 
 适配 CLIProxyAPI **8.0.29** 的原生动态插件。选择一个独立 OAuth 账号或 API 凭据，读取该来源注册的模型，再执行：
 

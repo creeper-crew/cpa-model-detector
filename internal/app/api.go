@@ -66,7 +66,7 @@ func (a *App) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	switch op {
 	case "state":
-		state := map[string]any{"version": "0.1.8", "management_ready": a.Host.Ready(), "wait_seconds": 300, "max_count": 30}
+		state := map[string]any{"version": "0.1.9", "management_ready": a.Host.Ready(), "wait_seconds": 300, "max_count": 30}
 		sc, err := a.Library.Current(ctx)
 		if err == nil {
 			state["library"] = sc.Info()

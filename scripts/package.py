@@ -15,6 +15,7 @@ def main():
     parser.add_argument("--bank-dir", required=True, type=pathlib.Path)
     parser.add_argument("--library", required=True, type=pathlib.Path)
     parser.add_argument("--go", default="go")
+    parser.add_argument("--reference-tool", type=pathlib.Path)
     args = parser.parse_args()
     root = pathlib.Path(__file__).resolve().parent.parent
     staging = root / "dist" / ("package-" + datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y%m%d-%H%M%S"))
@@ -22,10 +23,16 @@ def main():
     package = staging / "cpa-model-detector"
     package.mkdir()
     shutil.copy2(args.library, package / ("cpa-model-detector" + args.library.suffix))
-    for name in ("README.md", "config.example.yaml", "LICENSE", "THIRD_PARTY_NOTICES.md", "VERIFICATION.md", "DEPLOYMENT.md", "CHANGELOG.md"):
+    if args.reference_tool:
+        shutil.copy2(args.reference_tool, package / "cpa-model-detector-reference")
+    for name in ("README.md", "config.example.yaml", "LICENSE", "THIRD_PARTY_NOTICES.md", "VERIFICATION.md", "DEPLOYMENT.md", "CHANGELOG.md", "reference.lock.json"):
         shutil.copy2(root / name, package / name)
     reference = package / "reference"
     reference.mkdir()
+    lock = json.loads((root / "reference.lock.json").read_text(encoding="utf-8"))
+    actual_hash = hashlib.sha256((args.bank_dir / "shared_detector.bin").read_bytes()).hexdigest()
+    if actual_hash != lock["detector_sha256"]:
+        raise SystemExit("Reference hash does not match reference.lock.json")
     bank = json.loads((args.bank_dir / "unified_bank.json").read_text(encoding="utf-8"))
     fields = ("id", "display_name", "family", "family_name", "response_count")
     compact = {"built_at": bank["built_at"], "models": [{k: v[k] for k in fields if k in v} for v in bank["models"]]}
@@ -33,7 +40,9 @@ def main():
     shutil.copy2(args.bank_dir / "shared_detector.bin", reference / "shared_detector.bin")
     if (args.bank_dir / "fixture.json").is_file():
         shutil.copy2(args.bank_dir / "fixture.json", reference / "fixture.json")
-    provenance = {"source": "https://github.com/Ikaleio/lm-detector", "commit": "f920cfe2ff0bab94989ce01ac061e21425b6e321", "built_at": bank["built_at"], "model_count": len(bank["models"]), "metadata_note": "unified_bank.json contains the unmodified ordered SDK model metadata and built_at; unused raw reference statistics are omitted", "detector_sha256": hashlib.sha256((reference / "shared_detector.bin").read_bytes()).hexdigest()}
+    if (args.bank_dir / "LICENSE").is_file():
+        shutil.copy2(args.bank_dir / "LICENSE", reference / "LICENSE")
+    provenance = {"source": "https://github.com/Ikaleio/lm-detector", "commit": "643587185bf9c54b0c94ec6b2bed600f764177ec", "built_at": bank["built_at"], "model_count": len(bank["models"]), "metadata_note": "unified_bank.json contains the unmodified ordered SDK model metadata and built_at; unused raw reference statistics are omitted", "detector_sha256": hashlib.sha256((reference / "shared_detector.bin").read_bytes()).hexdigest()}
     (reference / "PROVENANCE.json").write_text(json.dumps(provenance, indent=2), encoding="utf-8")
     licenses = package / "licenses"
     licenses.mkdir()
@@ -72,7 +81,7 @@ def main():
                 archive.write(root / name, "cpa-model-detector/" + name)
     manifest = {str(p.relative_to(package)).replace("\\", "/"): hashlib.sha256(p.read_bytes()).hexdigest() for p in package.rglob("*") if p.is_file()}
     (package / "SHA256SUMS.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    target = root / "dist" / "cpa-model-detector-0.1.8-linux-amd64.zip"
+    target = root / "dist" / "cpa-model-detector-0.1.9-linux-amd64.zip"
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for path in package.rglob("*"):
             if path.is_file():
